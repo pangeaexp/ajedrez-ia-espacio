@@ -1,0 +1,75 @@
+---
+title: "Ajedrez IA"
+description: "Juega al ajedrez contra la IA o contra otra persona en una sala en vivo."
+kunobi:
+  page-layout: wide
+  webEdits: write
+  stores: [partidas]
+  rooms:
+    mesa:
+      model: map
+      rules:
+        turns: { seats: 2, moves: [jugada] }
+        own: [jugador, accion]
+        host: [partida]
+---
+
+import React, { useState } from 'react'
+import { ChessPrototype } from './src/ChessPrototype.jsx'
+import { EnLinea } from './src/EnLinea.jsx'
+import stockfishSource from './vendor/stockfish/stockfish-19-lite-single.js?raw'
+import stockfishWasmUrl from './vendor/stockfish/stockfish-19-lite-single.wasm'
+import syzygySource from './vendor/syzygy/fathom.js?raw'
+import syzygyWorkerSource from './vendor/syzygy/worker.js?raw'
+import syzygyTables from './vendor/syzygy/tables.json?raw'
+import syzygyManifest from './vendor/syzygy/manifest.json?raw'
+
+export const estilosModo = `
+.ajedrez-modos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.ajedrez-modos [role=tablist]{display:inline-flex;border:1px solid hsl(var(--border));border-radius:8px;overflow:hidden}
+.ajedrez-modos button{border:0;padding:6px 14px;background:hsl(var(--background));color:inherit;cursor:pointer;font-size:14px}
+.ajedrez-modos button+button{border-left:1px solid hsl(var(--border))}
+.ajedrez-modos button[aria-selected=true]{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.ajedrez-sala-ayuda{font-size:14px;margin:0 0 12px}
+.ajedrez-sala-ayuda summary{cursor:pointer}
+.ajedrez-sala-ayuda p{margin:6px 0}
+`
+
+export function Juego() {
+  const [modo, setModo] = useState('ia')
+  // La sala se abre la primera vez que alguien elige «Sala en vivo» y sigue abierta después.
+  // El prototipo tampoco se desmonta: cambiar de modo no pierde la partida contra la IA.
+  const [salaAbierta, setSalaAbierta] = useState(false)
+  const elegir = valor => { setModo(valor); if (valor === 'sala') setSalaAbierta(true) }
+  return <>
+    <style>{estilosModo}</style>
+    <div className="ajedrez-modos">
+      <div role="tablist" aria-label="Modo de juego">
+        <button type="button" role="tab" id="modo-ia" aria-controls="panel-ia" aria-selected={modo === 'ia'} onClick={() => elegir('ia')}>Contra la IA</button>
+        <button type="button" role="tab" id="modo-sala" aria-controls="panel-sala" aria-selected={modo === 'sala'} onClick={() => elegir('sala')}>Sala en vivo</button>
+      </div>
+    </div>
+    <div role="tabpanel" id="panel-ia" aria-labelledby="modo-ia" hidden={modo !== 'ia'}>
+      <ChessPrototype
+        stockfishSource={stockfishSource}
+        stockfishWasmUrl={stockfishWasmUrl}
+        syzygySource={syzygySource}
+        syzygyWorkerSource={syzygyWorkerSource}
+        syzygyTables={syzygyTables}
+        syzygyManifest={syzygyManifest}
+      />
+    </div>
+    <div role="tabpanel" id="panel-sala" aria-labelledby="modo-sala" hidden={modo !== 'sala'}>
+      <details className="ajedrez-sala-ayuda">
+        <summary>Cómo se juega en la sala</summary>
+        <p>Dos personas juegan en directo: cada jugada llega a la otra ventana al momento, sin pasar por un agente.</p>
+        <p><b>Empezar:</b> el anfitrión (el dueño del Space) abre esta página en Kunobi, elige «Sala en vivo» y la deja abierta. El rival hace lo mismo en su Kunobi o desde el enlace web que le pases, sin instalar nada. Cada uno pulsa «Sentarme a jugar» y escribe su nombre. El anfitrión elige quién lleva blancas y pulsa «Empezar».</p>
+        <p><b>Si el anfitrión cierra la página</b>, la sala se pierde al cabo de un minuto. La partida queda guardada en el Space: al volver, os sentáis otra vez y el anfitrión pulsa «Retomar la partida guardada».</p>
+        <p><b>Quién sale:</b> el turno de la sala lo lleva Kunobi y empieza en el primer asiento. Si las blancas están en el otro, la página del primero le pasa el turno sola; solo hace falta que la página siga abierta después de haber entrado en «Sala en vivo».</p>
+      </details>
+      {salaAbierta && <EnLinea />}
+    </div>
+  </>
+}
+
+<Juego />

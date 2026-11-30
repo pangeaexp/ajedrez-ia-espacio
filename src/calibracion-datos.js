@@ -1,0 +1,46 @@
+// Resultado de calibracion-motor-local.mdx: se pega aquí el JSON de una calibración completa.
+// Formato: {measuredAt:'AAAA-MM-DD', seed, conditions, levels:{1:[{opponent,wins,draws,losses}], …}, games}. null = sin medir.
+// Medición del 3 de noviembre de 2026: niveles Rápida y Media, 18 partidas cada uno; Profunda sin medir.
+export const LOCAL_CALIBRATION = {
+  measuredAt:"2026-11-03",complete:true,seed:"2026",
+  conditions:{"stockfish":"Stockfish 19 Lite WASM, un hilo, go depth 12, UCI_LimitStrength","local":"Motor local reforzado sin Syzygy","openings":"Libro local, pares con colores invertidos","maxPlies":300,"perPair":6},
+  levels:{"1":[{"opponent":1320,"wins":2,"draws":1,"losses":3},{"opponent":1500,"wins":0,"draws":0,"losses":6},{"opponent":1800,"wins":0,"draws":0,"losses":6}],"2":[{"opponent":1320,"wins":5,"draws":1,"losses":0},{"opponent":1500,"wins":0,"draws":1,"losses":5},{"opponent":1800,"wins":1,"draws":0,"losses":5}]},
+  games:[
+    {"level":1,"opponent":1320,"opening":"caro-kann","localColor":"w","result":"0-1","score":0,"plies":70},
+    {"level":1,"opponent":1320,"opening":"caro-kann","localColor":"b","result":"1/2-1/2","score":0.5,"plies":270},
+    {"level":1,"opponent":1320,"opening":"escocesa","localColor":"w","result":"0-1","score":0,"plies":56},
+    {"level":1,"opponent":1320,"opening":"escocesa","localColor":"b","result":"0-1","score":1,"plies":108},
+    {"level":1,"opponent":1320,"opening":"siciliana-alapin","localColor":"w","result":"1-0","score":1,"plies":45},
+    {"level":1,"opponent":1320,"opening":"siciliana-alapin","localColor":"b","result":"1-0","score":0,"plies":43},
+    {"level":1,"opponent":1500,"opening":"caro-kann","localColor":"w","result":"0-1","score":0,"plies":92},
+    {"level":1,"opponent":1500,"opening":"caro-kann","localColor":"b","result":"1-0","score":0,"plies":85},
+    {"level":1,"opponent":1500,"opening":"escocesa","localColor":"w","result":"0-1","score":0,"plies":102},
+    {"level":1,"opponent":1500,"opening":"escocesa","localColor":"b","result":"1-0","score":0,"plies":63},
+    {"level":1,"opponent":1500,"opening":"siciliana-alapin","localColor":"w","result":"0-1","score":0,"plies":94},
+    {"level":1,"opponent":1500,"opening":"siciliana-alapin","localColor":"b","result":"1-0","score":0,"plies":45},
+    {"level":1,"opponent":1800,"opening":"caro-kann","localColor":"w","result":"0-1","score":0,"plies":122},
+    {"level":1,"opponent":1800,"opening":"caro-kann","localColor":"b","result":"1-0","score":0,"plies":75},
+    {"level":1,"opponent":1800,"opening":"escocesa","localColor":"w","result":"0-1","score":0,"plies":46},
+    {"level":1,"opponent":1800,"opening":"escocesa","localColor":"b","result":"1-0","score":0,"plies":59},
+    {"level":1,"opponent":1800,"opening":"siciliana-alapin","localColor":"w","result":"0-1","score":0,"plies":44},
+    {"level":1,"opponent":1800,"opening":"siciliana-alapin","localColor":"b","result":"1-0","score":0,"plies":89},
+    {"level":2,"opponent":1320,"opening":"caro-kann","localColor":"w","result":"1-0","score":1,"plies":155},
+    {"level":2,"opponent":1320,"opening":"caro-kann","localColor":"b","result":"0-1","score":1,"plies":66},
+    {"level":2,"opponent":1320,"opening":"escocesa","localColor":"w","result":"1-0","score":1,"plies":205},
+    {"level":2,"opponent":1320,"opening":"escocesa","localColor":"b","result":"0-1","score":1,"plies":138},
+    {"level":2,"opponent":1320,"opening":"siciliana-alapin","localColor":"w","result":"1-0","score":1,"plies":61},
+    {"level":2,"opponent":1320,"opening":"siciliana-alapin","localColor":"b","result":"1/2-1/2","score":0.5,"plies":168},
+    {"level":2,"opponent":1500,"opening":"caro-kann","localColor":"w","result":"0-1","score":0,"plies":134},
+    {"level":2,"opponent":1500,"opening":"caro-kann","localColor":"b","result":"1-0","score":0,"plies":159},
+    {"level":2,"opponent":1500,"opening":"escocesa","localColor":"w","result":"0-1","score":0,"plies":44},
+    {"level":2,"opponent":1500,"opening":"escocesa","localColor":"b","result":"1/2-1/2","score":0.5,"plies":300,"adjudicated":true},
+    {"level":2,"opponent":1500,"opening":"siciliana-alapin","localColor":"w","result":"0-1","score":0,"plies":80},
+    {"level":2,"opponent":1500,"opening":"siciliana-alapin","localColor":"b","result":"1-0","score":0,"plies":87},
+    {"level":2,"opponent":1800,"opening":"caro-kann","localColor":"w","result":"0-1","score":0,"plies":118},
+    {"level":2,"opponent":1800,"opening":"caro-kann","localColor":"b","result":"0-1","score":1,"plies":110},
+    {"level":2,"opponent":1800,"opening":"escocesa","localColor":"w","result":"0-1","score":0,"plies":90},
+    {"level":2,"opponent":1800,"opening":"escocesa","localColor":"b","result":"1-0","score":0,"plies":153},
+    {"level":2,"opponent":1800,"opening":"siciliana-alapin","localColor":"w","result":"0-1","score":0,"plies":68},
+    {"level":2,"opponent":1800,"opening":"siciliana-alapin","localColor":"b","result":"1-0","score":0,"plies":55}
+  ]
+}

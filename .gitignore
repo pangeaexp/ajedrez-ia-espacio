@@ -1,0 +1,22 @@
+# Estado local de Kunobi y Jujutsu
+/.kunobi/local/
+/.jj/
+
+# Dependencias, salidas y archivos del equipo
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Credenciales locales; conservar ejemplos sin secretos
+.env
+.env.*
+!.env.example
+
+# Partidas locales de herramientas/jugar.cjs (en el piloto viven en el Space)
+/partida/
+/archivo/
+
+# Caché del script de mantenimiento Syzygy
+__pycache__/
